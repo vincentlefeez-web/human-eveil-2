@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Grimoire dispersé</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nuit: #1b1530;
+    --nuit-2: #2b2147;
+    --parchemin: #f1e4c3;
+    --parchemin-f: #e4d1a3;
+    --encre: #3a2a1a;
+    --bougie: #e7b45a;
+    --cire: #8e2a2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--encre);
+    font-family: Lora, Georgia, serif; font-size: 1.08rem; line-height: 1.6;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 72% 12%, #fff9 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 85% 64%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 80%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 40%, #fff5 50%, transparent 51%),
+      radial-gradient(ellipse at 50% 0%, var(--nuit-2), var(--nuit) 70%);
+    background-attachment: fixed;
+    display: grid; place-items: start center; padding: 24px 16px 48px;
+  }
+  .runes { display: flex; gap: 8px; justify-content: center; margin: 4px 0 20px; }
+  .runes span { width: 40px; height: 48px; display: grid; place-items: center; border: 1px solid #e7b45a66; border-radius: 6px; color: #e7b45a55; font-family: "IM Fell English", serif; font-size: 1.5rem; }
+  .runes span.trouvee { color: var(--bougie); border-color: var(--bougie); box-shadow: 0 0 14px #e7b45a55; }
+  main {
+    width: min(100%, 560px); background: var(--parchemin);
+    background-image: radial-gradient(ellipse at 30% 20%, #fff6, transparent 60%), radial-gradient(ellipse at 80% 90%, #c9a96a55, transparent 55%);
+    border-radius: 6px; padding: clamp(24px, 6vw, 44px); position: relative;
+    box-shadow: 0 20px 60px #0008, inset 0 0 60px #b08a4a44;
+  }
+  .sceau { position: absolute; top: -22px; right: 24px; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b84040, var(--cire)); display: grid; place-items: center; color: #f6d9b5; font-family: "IM Fell English", serif; font-size: 1.6rem; box-shadow: 0 4px 10px #0006; }
+  .chapitre { font-family: "IM Fell English", serif; font-style: italic; color: #7a5a32; margin: 0 0 4px; }
+  h1 { font-family: "IM Fell English", serif; font-weight: 400; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.1; margin: 0 0 18px; }
+  .lettre::first-letter { font-family: "IM Fell English", serif; float: left; font-size: 3.4em; line-height: .8; padding: 6px 8px 0 0; color: var(--cire); }
+  .enigme { margin: 24px 0; padding: 20px 22px; border-left: 3px solid var(--cire); background: #fff4; font-style: italic; font-size: 1.15rem; }
+  form { display: grid; gap: 10px; margin-top: 8px; }
+  label { font-weight: 600; }
+  input { font: inherit; padding: 14px 16px; border-radius: 4px; border: 2px solid #7a5a32; background: #fffaf0; color: var(--encre); }
+  input:focus { outline: 3px solid var(--bougie); }
+  button, .bouton { font: inherit; font-weight: 600; padding: 14px 20px; border-radius: 4px; border: 0; background: var(--encre); color: var(--parchemin); cursor: pointer; text-decoration: none; text-align: center; }
+  button.discret { background: none; color: #7a5a32; text-decoration: underline; padding: 6px 0; font-weight: 400; }
+  .reponse { min-height: 1.6em; font-style: italic; }
+  .reponse.non { color: var(--cire); }
+  .indice { background: #fff6; padding: 12px 16px; border-radius: 4px; font-size: .98rem; }
+  .revele { margin-top: 24px; padding: 22px; background: var(--nuit); color: var(--parchemin); border-radius: 4px; text-align: center; animation: apparait .9s ease; }
+  .revele .rune { font-family: "IM Fell English", serif; font-size: 4rem; line-height: 1; color: var(--bougie); text-shadow: 0 0 24px #e7b45aaa; display: block; margin: 8px 0; }
+  .revele strong { color: var(--bougie); }
+  @keyframes apparait { from { opacity: 0; transform: scale(.94); filter: blur(6px); } }
+  .tresor { text-align: center; }
+  .tresor .etoiles { font-size: 2.4rem; letter-spacing: .3em; color: var(--bougie); }
+  footer { color: #f1e4c388; text-align: center; font-size: .85rem; margin-top: 18px; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .revele { animation: none; } }
+</style>
+</head>
+<body>
+<div>
+  <div class="runes" aria-label="Runes trouvées" id="runes"></div>
+  <main id="page"></main>
+  <footer>Le Grimoire dispersé · un jeu pour les invités de l'appartement</footer>
+</div>
+
+<script>
+/* =========================================================
+   RÉGLAGES DU JEU : Marianne peut tout modifier ici.
+   - "cachette" : où coller le QR code de cette étape.
+   - "enigme" : la devinette, dont la réponse est la cachette suivante.
+   - "reponses" : les mots acceptés (sans majuscules ni accents).
+   ========================================================= */
+const JEU = {
+  motMagique: "EVEIL",
+  tresor: "Le trésor vous attend dans le tiroir de la commode de la chambre. [À adapter par Marianne]",
+  etapes: [
+    { id: "accueil", cachette: "Sur la porte d'entrée, à l'intérieur",
+      titre: "Bienvenue, apprentis sorciers",
+      texte: "Le vieux Maître des Lieux a perdu son grimoire. Ses pages se sont envolées et cachées dans tout l'appartement. Chacune garde une rune. Réunissez les cinq runes, prononcez le mot magique… et un trésor vous sera révélé.",
+      enigme: "J'ai des feuilles mais je ne suis pas un arbre, une couverture mais je ne suis pas un lit, et je raconte des histoires sans jamais parler.",
+      reponses: ["livre", "livres", "bibliotheque", "etagere"],
+      indice: "Cherchez là où l'on range les histoires.",
+      apres: "Allez voir du côté des livres : la page suivante s'y cache." },
+    { id: "livres", cachette: "Dans un livre de l'étagère (dépassant un peu)", rune: "E",
+      titre: "La page des Livres",
+      enigme: "Je te montre ton visage, mais je n'ai pas d'yeux. Lève la main gauche, je lève la droite.",
+      reponses: ["miroir", "glace"],
+      indice: "Il est souvent dans la salle de bain.",
+      apres: "Direction le miroir." },
+    { id: "miroir", cachette: "Au dos ou au bord du miroir de la salle de bain", rune: "V",
+      titre: "La page du Miroir",
+      enigme: "Je suis froid à l'intérieur, ma lumière s'allume quand on m'ouvre, et je garde les potions bien au frais.",
+      reponses: ["frigo", "refrigerateur", "frigidaire"],
+      indice: "Il ronronne dans la cuisine.",
+      apres: "Filez vers la cuisine, côté frais." },
+    { id: "frigo", cachette: "Sur la porte du réfrigérateur (aimant)", rune: "E",
+      titre: "La page des Potions",
+      enigme: "J'ai des aiguilles mais je ne couds pas. Je cours toute la journée sans jamais quitter ma place.",
+      reponses: ["horloge", "pendule", "montre", "reveil"],
+      indice: "Elle dit l'heure.",
+      apres: "Cherchez ce qui donne l'heure." },
+    { id: "horloge", cachette: "Derrière ou sous l'horloge", rune: "I",
+      titre: "La page du Temps",
+      enigme: "Chaque nuit, tu poses ta tête et tes rêves sur moi.",
+      reponses: ["oreiller", "coussin", "lit"],
+      indice: "Allez dans la chambre.",
+      apres: "Le sommeil garde la dernière rune." },
+    { id: "oreiller", cachette: "Sous un oreiller de la chambre", rune: "L",
+      titre: "La page des Rêves",
+      enigme: "Je suis verte, je bois sans avoir soif et je grandis vers la lumière.",
+      reponses: ["plante", "plantes", "fleur", "pot"],
+      indice: "Elle aime la fenêtre.",
+      apres: "La dernière page attend près de la plante." },
+    { id: "final", cachette: "Dans ou contre le pot de la plante", final: true,
+      titre: "Le Grimoire réuni" }
+  ]
+};
+
+/* ====== Moteur du jeu (inutile de modifier) ====== */
+const CLE = "grimoire-disperse";
+const etat = (() => { try { return JSON.parse(localStorage.getItem(CLE)) || { runes: {} }; } catch { return { runes: {} }; } })();
+const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch {} };
+const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^(le|la|les|l'|un|une|des|du)\s*/, "").replace(/[^a-z]/g, "");
+const runesEtapes = JEU.etapes.filter((e) => e.rune);
+
+function dessinerRunes() {
+  document.getElementById("runes").innerHTML = runesEtapes.map((e) =>
+    `<span class="${etat.runes[e.id] ? "trouvee" : ""}">${etat.runes[e.id] ? e.rune : "?"}</span>`).join("");
+}
+
+function pageEtape(e, n) {
+  if (e.rune && !etat.runes[e.id]) { etat.runes[e.id] = true; sauver(); }
+  const p = document.getElementById("page");
+  if (e.final) return pageFinale(p);
+  p.innerHTML = `
+    <div class="sceau" aria-hidden="true">${e.rune || "✶"}</div>
+    <p class="chapitre">Page ${n + 1} sur ${JEU.etapes.length}</p>
+    <h1>${e.titre}</h1>
+    ${e.texte ? `<p class="lettre">${e.texte}</p>` : ""}
+    ${e.rune ? `<div class="revele" style="margin-top:0"><span>Vous avez trouvé une rune</span><span class="rune">${e.rune}</span><span>Elle brille désormais en haut de l'écran.</span></div>` : ""}
+    <p style="margin-top:24px">Pour savoir où se cache la page suivante, résolvez l'énigme :</p>
+    <div class="enigme">${e.enigme}</div>
+    <form id="f" autocomplete="off">
+      <label for="r">Votre réponse</label>
+      <input id="r" name="r" placeholder="Un seul mot suffit" required>
+      <button type="submit">Lancer le sort</button>
+      <p class="reponse" id="msg" aria-live="polite"></p>
+    </form>
+    <button class="discret" id="aide" type="button">Un indice, par pitié</button>
+    <p class="indice" id="indice" hidden>${e.indice}</p>
+    <div class="revele" id="suite" hidden><strong>Bien joué !</strong><br>${e.apres}<br>Scannez le prochain code quand vous l'aurez trouvé.</div>`;
+  dessinerRunes();
+  const f = document.getElementById("f"), msg = document.getElementById("msg");
+  f.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (e.reponses.includes(norm(f.r.value))) { f.hidden = true; document.getElementById("aide").hidden = true; document.getElementById("suite").hidden = false; }
+    else { msg.textContent = "Le sort a raté… Réessayez !"; msg.className = "reponse non"; }
+  });
+  document.getElementById("aide").addEventListener("click", () => (document.getElementById("indice").hidden = false));
+}
+
+function pageFinale(p) {
+  const manque = runesEtapes.filter((e) => !etat.runes[e.id]).length;
+  p.innerHTML = `
+    <div class="sceau" aria-hidden="true">✶</div>
+    <p class="chapitre">Dernière page</p>
+    <h1>Le Grimoire réuni</h1>
+    ${manque ? `<p>Il vous manque encore ${manque} rune${manque > 1 ? "s" : ""}. Retournez chercher les pages oubliées, puis revenez ici.</p>` :
+    `<p class="lettre">Les cinq runes brillent ensemble. Remettez-les dans le bon ordre pour former le mot magique, et le Maître des Lieux vous livrera son trésor.</p>
+    <form id="f" autocomplete="off">
+      <label for="r">Le mot magique</label>
+      <input id="r" name="r" placeholder="Cinq lettres" required>
+      <button type="submit">Prononcer le mot</button>
+      <p class="reponse" id="msg" aria-live="polite"></p>
+    </form>
+    <div class="revele tresor" id="suite" hidden><div class="etoiles">✶ ✶ ✶</div><p><strong>ÉVEIL !</strong> Le grimoire est complet.</p><p>${JEU.tresor}</p></div>`}`;
+  dessinerRunes();
+  const f = document.getElementById("f");
+  if (!f) return;
+  f.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (norm(f.r.value) === norm(JEU.motMagique)) { f.hidden = true; document.getElementById("suite").hidden = false; }
+    else { const m = document.getElementById("msg"); m.textContent = "Ce n'est pas le bon mot. Regardez bien l'ordre des runes…"; m.className = "reponse non"; }
+  });
+}
+
+const id = new URLSearchParams(location.search).get("p") || "accueil";
+const n = Math.max(0, JEU.etapes.findIndex((e) => e.id === id));
+pageEtape(JEU.etapes[n], n);
+</script>
+</body>
+</html>
