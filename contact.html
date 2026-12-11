@@ -13,9 +13,10 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="progression" aria-hidden="true"></div>
 <header class="entete">
   <div class="wrap">
-    <a class="marque" href="index.html"><strong>HumanEveil</strong><span>Marianne Dellier, coach</span></a>
+    <a class="marque" href="index.html"><img src="https://static.wixstatic.com/media/129c80_bfc1b971019049349e3f24f3cad17548~mv2.png" alt="" onerror="this.remove()"><span class="textes"><strong>HumanEveil</strong><span>Marianne Dellier, coach</span></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
 <a href="index.html">Accueil</a>
@@ -57,6 +58,7 @@
 <footer class="pied">
   <div class="wrap">
     <div>
+      <img class="logo-pied" src="https://static.wixstatic.com/media/129c80_bfc1b971019049349e3f24f3cad17548~mv2.png" alt="Logo HumanEveil" onerror="this.remove()">
       <p class="devise">Un espace où respirer, pour que tout devienne plus simple.</p>
       <a class="btn btn--plein" style="background:var(--or);color:var(--pin);border-color:var(--or)" href="https://calendar.app.google/29BLuG7c8ddT2DQ37">Réserver un appel découverte</a>
     </div>
@@ -76,6 +78,19 @@
     <p class="copy">© <span class="annee">2026</span> HumanEveil – Marianne Dellier. Tous droits réservés.</p>
   </div>
 </footer>
+<dialog class="respiration" aria-label="Exercice de respiration">
+  <button class="fermer" type="button">Fermer</button>
+  <div class="scene">
+    <div>
+      <div class="bulle" aria-live="polite">Prête ?</div>
+      <p class="compteur" style="margin-top:32px">Six respirations, une minute.</p>
+      <div class="fin">
+        <p>Une minute pour toi, c'est déjà un premier pas. Et si on en parlait ?</p>
+        <div class="actions" style="justify-content:center"><a class="btn btn--plein" style="background:var(--or);color:var(--pin);border-color:var(--or)" href="https://calendar.app.google/29BLuG7c8ddT2DQ37">Réserver un appel découverte</a><button class="btn btn--ligne" style="color:var(--brume);border-color:var(--brume)" type="button">Revenir au site</button></div>
+      </div>
+    </div>
+  </div>
+</dialog>
 <script src="assets/main.js"></script>
 </body>
 </html>

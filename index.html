@@ -13,9 +13,10 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="progression" aria-hidden="true"></div>
 <header class="entete">
   <div class="wrap">
-    <a class="marque" href="index.html"><strong>HumanEveil</strong><span>Marianne Dellier, coach</span></a>
+    <a class="marque" href="index.html"><img src="https://static.wixstatic.com/media/129c80_bfc1b971019049349e3f24f3cad17548~mv2.png" alt="" onerror="this.remove()"><span class="textes"><strong>HumanEveil</strong><span>Marianne Dellier, coach</span></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
 <a href="index.html" aria-current="page">Accueil</a>
@@ -38,20 +39,24 @@
       <a class="btn btn--ligne" href="https://calendar.app.google/29BLuG7c8ddT2DQ37">Réserver un appel découverte</a>
     </div>
     <p class="consigne" aria-hidden="true"><span>Inspire</span> Prends une respiration, tu es au bon endroit.</p>
+    <button class="respirer-btn" type="button" data-respirer>Respirer une minute avec moi</button>
   </div>
 </section>
 
 <section class="section section--pin">
-  <div class="wrap deux">
-    <div>
+  <div class="wrap deux" style="align-items:start">
+    <div data-revele>
       <h2>Le problème n'est pas ton ambition.</h2>
       <p class="lead">C'est la façon dont on t'a appris à entreprendre. Les parents qui s'épuisent ne sont pas incapables : on leur a appris à confondre certaines choses.</p>
     </div>
+    <div>
     <ul class="confusions">
       <li><span>L'amour</span><span>et</span><span>le sacrifice</span></li>
       <li><span>La responsabilité</span><span>et</span><span>le renoncement</span></li>
       <li><span>La maturité</span><span>et</span><span>l'abandon de soi</span></li>
     </ul>
+    <p class="verdict">Tu peux tout aimer sans tout sacrifier.</p>
+    </div>
   </div>
 </section>
 
@@ -59,29 +64,36 @@
   <div class="wrap">
     <h2>Où en es-tu aujourd'hui ?</h2>
     <p class="lead">Chaque accompagnement répond à une étape précise de la vie de ton entreprise. Choisis celle qui te ressemble.</p>
-    <div class="chemin">
-      <div class="etape">
-        <h3>Je me lance</h3>
-        <p class="situation">Tu as des idées et des compétences, mais ton offre reste floue et la vente te met mal à l'aise.</p>
-        <a class="lien" href="programmes.html#commencer">Les programmes pour commencer</a>
-      </div>
-      <div class="etape">
-        <h3>Mon activité repose trop sur moi</h3>
-        <p class="situation">Des clients te font confiance, mais tout dépend encore de ton temps et de ton énergie.</p>
-        <a class="lien" href="programmes.html#momentum">Le programme Momentum</a>
-      </div>
-      <div class="etape">
-        <h3>Je dirige une équipe</h3>
-        <p class="situation">Ton entreprise avance, mais chaque décision, chaque tension revient encore vers toi.</p>
-        <a class="lien" href="programmes.html#one-to-one">L'accompagnement individuel</a>
-      </div>
+    <div class="selecteur" role="tablist" aria-label="Ton étape">
+      <button role="tab" id="o1" aria-controls="p1" aria-selected="true">Je me lance</button>
+      <button role="tab" id="o2" aria-controls="p2" aria-selected="false" tabindex="-1">Mon activité repose trop sur moi</button>
+      <button role="tab" id="o3" aria-controls="p3" aria-selected="false" tabindex="-1">Je dirige une équipe</button>
     </div>
+    <div class="panneau" role="tabpanel" id="p1" aria-labelledby="o1">
+      <div><p class="situation">Tu as des idées et des compétences, mais ton offre reste floue et la vente te met mal à l'aise.</p><h3>Starter Pack et École de la relation</h3></div>
+      <div><ul><li>Une offre simple et claire, vendable rapidement</li><li>Ton projet validé avec de vrais clients</li><li>Des ventes qui respectent ton éthique</li></ul><div class="actions"><a class="btn btn--plein" href="programmes.html#commencer">Découvrir ces programmes</a></div></div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p2" aria-labelledby="o2" hidden>
+      <div><p class="situation">Des clients te font confiance, mais tout dépend encore de ton temps et de ton énergie.</p><h3>Momentum</h3></div>
+      <div><ul><li>Un positionnement clarifié</li><li>Un parcours d'offres naturel et solide</li><li>Des revenus plus réguliers, sans t'épuiser</li></ul><div class="actions"><a class="btn btn--plein" href="programmes.html#momentum">Découvrir Momentum</a></div></div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p3" aria-labelledby="o3" hidden>
+      <div><p class="situation">Ton entreprise avance, mais chaque décision, chaque tension revient encore vers toi.</p><h3>Accompagnement individuel</h3></div>
+      <div><ul><li>Ta posture de dirigeant</li><li>Une équipe alignée</li><li>Une organisation qui grandit sans toi au centre de tout</li></ul><div class="actions"><a class="btn btn--plein" href="programmes.html#one-to-one">Découvrir l'accompagnement</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-revele>Ambition, famille, équilibre : tout peut avancer ensemble.</h2>
+    <div class="galerie"><figure><img src="https://static.wixstatic.com/media/11062b_871188b01c6a4c3abcb89bada083b2df~mv2.jpg" alt="Parents et enfant qui s'étirent ensemble" loading="lazy"></figure><figure><img src="https://static.wixstatic.com/media/1226c81589080776ce3a36bc3e6866e4.jpg" alt="Feuilles vertes" loading="lazy"></figure><figure><img src="https://static.wixstatic.com/media/11062b_b3e32c9482354aaf8307141b495f0b5b~mv2.jpg" alt="Une personne en équilibre" loading="lazy"></figure><figure><img src="https://static.wixstatic.com/media/690fa8de9ce5406a9b0ddfa288be4917.jpg" alt="Pierres empilées en équilibre" loading="lazy"></figure></div>
   </div>
 </section>
 
 <section class="section section--lilas">
   <div class="wrap deux">
-    <div class="portrait"><img src="https://static.wixstatic.com/media/129c80_ba2565e0a4ae4adf80c53a75167abdb2~mv2.jpg" alt="Marianne Dellier, coach et fondatrice de HumanEveil" loading="lazy"></div>
+    <div class="portrait" data-revele><img src="https://static.wixstatic.com/media/129c80_ba2565e0a4ae4adf80c53a75167abdb2~mv2.jpg" alt="Marianne Dellier, coach et fondatrice de HumanEveil" loading="lazy"></div>
     <div>
       <h2>Un accompagnement humain, pas un programme de masse.</h2>
       <p>Pas d'effet de groupe, pas de méthode copiée-collée. Je travaille avec toi, sur ta situation, avec un cadre clair et structuré.</p>
@@ -94,7 +106,7 @@
 <section class="section">
   <div class="wrap">
     <h2>Ce que mes clients retrouvent</h2>
-    <div class="equipe">
+    <div class="equipe" data-revele>
       <div class="coach"><h3>Leur vision</h3><p>Ils se reconnectent à ce qui compte vraiment pour eux et pour leur entreprise.</p></div>
       <div class="coach"><h3>Du temps</h3><p>Des choix plus simples, une activité moins dépendante d'eux, et des soirées pour leurs proches.</p></div>
       <div class="coach"><h3>De l'élan</h3><p>Une énergie retrouvée et un leadership plus clair, qui inspire au lieu d'épuiser.</p></div>
@@ -106,6 +118,7 @@
 <footer class="pied">
   <div class="wrap">
     <div>
+      <img class="logo-pied" src="https://static.wixstatic.com/media/129c80_bfc1b971019049349e3f24f3cad17548~mv2.png" alt="Logo HumanEveil" onerror="this.remove()">
       <p class="devise">Un espace où respirer, pour que tout devienne plus simple.</p>
       <a class="btn btn--plein" style="background:var(--or);color:var(--pin);border-color:var(--or)" href="https://calendar.app.google/29BLuG7c8ddT2DQ37">Réserver un appel découverte</a>
     </div>
@@ -125,6 +138,19 @@
     <p class="copy">© <span class="annee">2026</span> HumanEveil – Marianne Dellier. Tous droits réservés.</p>
   </div>
 </footer>
+<dialog class="respiration" aria-label="Exercice de respiration">
+  <button class="fermer" type="button">Fermer</button>
+  <div class="scene">
+    <div>
+      <div class="bulle" aria-live="polite">Prête ?</div>
+      <p class="compteur" style="margin-top:32px">Six respirations, une minute.</p>
+      <div class="fin">
+        <p>Une minute pour toi, c'est déjà un premier pas. Et si on en parlait ?</p>
+        <div class="actions" style="justify-content:center"><a class="btn btn--plein" style="background:var(--or);color:var(--pin);border-color:var(--or)" href="https://calendar.app.google/29BLuG7c8ddT2DQ37">Réserver un appel découverte</a><button class="btn btn--ligne" style="color:var(--brume);border-color:var(--brume)" type="button">Revenir au site</button></div>
+      </div>
+    </div>
+  </div>
+</dialog>
 <script src="assets/main.js"></script>
 </body>
 </html>
