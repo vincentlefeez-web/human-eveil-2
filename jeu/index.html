@@ -81,47 +81,65 @@
    - "reponses" : les mots acceptés (sans majuscules ni accents).
    ========================================================= */
 const JEU = {
-  motMagique: "EVEIL",
+  motMagique: "GRIMOIRE",
   tresor: "Le trésor vous attend dans le tiroir de la commode de la chambre. [À adapter par Marianne]",
   etapes: [
     { id: "accueil", cachette: "Sur la porte d'entrée, à l'intérieur",
       titre: "Bienvenue, apprentis sorciers",
-      texte: "Le vieux Maître des Lieux a perdu son grimoire. Ses pages se sont envolées et cachées dans tout l'appartement. Chacune garde une rune. Réunissez les cinq runes, prononcez le mot magique… et un trésor vous sera révélé.",
+      texte: "Le vieux Maître des Lieux a perdu son grimoire. Ses pages se sont envolées et cachées dans tout l'appartement. Chacune garde une rune. Réunissez les huit runes, prononcez le mot magique… et un trésor vous sera révélé.",
       enigme: "J'ai des feuilles mais je ne suis pas un arbre, une couverture mais je ne suis pas un lit, et je raconte des histoires sans jamais parler.",
       reponses: ["livre", "livres", "bibliotheque", "etagere"],
       indice: "Cherchez là où l'on range les histoires.",
       apres: "Allez voir du côté des livres : la page suivante s'y cache." },
-    { id: "livres", cachette: "Dans un livre de l'étagère (dépassant un peu)", rune: "E",
+    { id: "livres", cachette: "Dans un livre de l'étagère (dépassant un peu)", rune: "G",
       titre: "La page des Livres",
       enigme: "Je te montre ton visage, mais je n'ai pas d'yeux. Lève la main gauche, je lève la droite.",
       reponses: ["miroir", "glace"],
       indice: "Il est souvent dans la salle de bain.",
       apres: "Direction le miroir." },
-    { id: "miroir", cachette: "Au dos ou au bord du miroir de la salle de bain", rune: "V",
+    { id: "miroir", cachette: "Au dos ou au bord du miroir de la salle de bain", rune: "R",
       titre: "La page du Miroir",
       enigme: "Je suis froid à l'intérieur, ma lumière s'allume quand on m'ouvre, et je garde les potions bien au frais.",
       reponses: ["frigo", "refrigerateur", "frigidaire"],
       indice: "Il ronronne dans la cuisine.",
       apres: "Filez vers la cuisine, côté frais." },
-    { id: "frigo", cachette: "Sur la porte du réfrigérateur (aimant)", rune: "E",
+    { id: "frigo", cachette: "Sur la porte du réfrigérateur (aimant)", rune: "I",
       titre: "La page des Potions",
       enigme: "J'ai des aiguilles mais je ne couds pas. Je cours toute la journée sans jamais quitter ma place.",
       reponses: ["horloge", "pendule", "montre", "reveil"],
       indice: "Elle dit l'heure.",
       apres: "Cherchez ce qui donne l'heure." },
-    { id: "horloge", cachette: "Derrière ou sous l'horloge", rune: "I",
+    { id: "horloge", cachette: "Derrière ou sous l'horloge", rune: "M",
       titre: "La page du Temps",
       enigme: "Chaque nuit, tu poses ta tête et tes rêves sur moi.",
       reponses: ["oreiller", "coussin", "lit"],
       indice: "Allez dans la chambre.",
       apres: "Le sommeil garde la dernière rune." },
-    { id: "oreiller", cachette: "Sous un oreiller de la chambre", rune: "L",
+    { id: "oreiller", cachette: "Sous un oreiller de la chambre", rune: "O",
       titre: "La page des Rêves",
+      enigme: "Je n'ai pas de flamme, mais j'éclaire la nuit. Un petit clic, et je me réveille.",
+      reponses: ["lampe", "lampedechevet", "lumiere", "luminaire", "lampadaire"],
+      indice: "Elle est souvent près du lit ou du canapé.",
+      apres: "Cherchez près d'une lampe." },
+    { id: "lampe", cachette: "Sous ou contre le pied d'une lampe", rune: "I",
+      titre: "La page de la Lumière",
+      enigme: "J'ai des coussins mais pas de jambes pour courir, et je t'accueille pour regarder un film.",
+      reponses: ["canape", "sofa", "divan", "coussins"],
+      indice: "Le meuble le plus confortable du salon.",
+      apres: "Fouillez le canapé !" },
+    { id: "canape", cachette: "Entre deux coussins du canapé", rune: "R",
+      titre: "La page du Repos",
       enigme: "Je suis verte, je bois sans avoir soif et je grandis vers la lumière.",
       reponses: ["plante", "plantes", "fleur", "pot"],
       indice: "Elle aime la fenêtre.",
-      apres: "La dernière page attend près de la plante." },
-    { id: "final", cachette: "Dans ou contre le pot de la plante", final: true,
+      apres: "La page suivante attend près de la plante." },
+    { id: "plante", cachette: "Dans ou contre le pot de la plante", rune: "E",
+      titre: "La page de la Nature",
+      enigme: "Je laisse entrer la lumière mais pas le vent. À travers moi, on regarde dehors.",
+      reponses: ["fenetre", "vitre", "carreau", "fenetres", "baie"],
+      indice: "Regardez dehors… mais de l'intérieur.",
+      apres: "La dernière page vous attend à la fenêtre." },
+    { id: "final", cachette: "Sur le rebord de la fenêtre", final: true,
       titre: "Le Grimoire réuni" }
   ]
 };
@@ -130,7 +148,7 @@ const JEU = {
 const CLE = "grimoire-disperse";
 const etat = (() => { try { return JSON.parse(localStorage.getItem(CLE)) || { runes: {} }; } catch { return { runes: {} }; } })();
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch {} };
-const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^(le|la|les|l'|un|une|des|du)\s*/, "").replace(/[^a-z]/g, "");
+const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim().replace(/^(?:(?:le|la|les|un|une|des|du)\s+|l['’]\s*)/, "").replace(/[^a-z]/g, "");
 const runesEtapes = JEU.etapes.filter((e) => e.rune);
 
 function dessinerRunes() {
@@ -176,14 +194,14 @@ function pageFinale(p) {
     <p class="chapitre">Dernière page</p>
     <h1>Le Grimoire réuni</h1>
     ${manque ? `<p>Il vous manque encore ${manque} rune${manque > 1 ? "s" : ""}. Retournez chercher les pages oubliées, puis revenez ici.</p>` :
-    `<p class="lettre">Les cinq runes brillent ensemble. Remettez-les dans le bon ordre pour former le mot magique, et le Maître des Lieux vous livrera son trésor.</p>
+    `<p class="lettre">Les huit runes brillent ensemble. Remettez-les dans le bon ordre pour former le mot magique, et le Maître des Lieux vous livrera son trésor.</p>
     <form id="f" autocomplete="off">
       <label for="r">Le mot magique</label>
-      <input id="r" name="r" placeholder="Cinq lettres" required>
+      <input id="r" name="r" placeholder="Huit lettres" required>
       <button type="submit">Prononcer le mot</button>
       <p class="reponse" id="msg" aria-live="polite"></p>
     </form>
-    <div class="revele tresor" id="suite" hidden><div class="etoiles">✶ ✶ ✶</div><p><strong>ÉVEIL !</strong> Le grimoire est complet.</p><p>${JEU.tresor}</p></div>`}`;
+    <div class="revele tresor" id="suite" hidden><div class="etoiles">✶ ✶ ✶</div><p><strong>GRIMOIRE !</strong> Le grimoire est complet.</p><p>${JEU.tresor}</p></div>`}`;
   dessinerRunes();
   const f = document.getElementById("f");
   if (!f) return;
