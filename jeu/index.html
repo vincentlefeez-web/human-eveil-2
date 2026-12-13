@@ -32,8 +32,8 @@
     background-attachment: fixed;
     display: grid; place-items: start center; padding: 24px 16px 48px;
   }
-  .runes { display: flex; gap: 8px; justify-content: center; margin: 4px 0 20px; }
-  .runes span { width: 40px; height: 48px; display: grid; place-items: center; border: 1px solid #e7b45a66; border-radius: 6px; color: #e7b45a55; font-family: "IM Fell English", serif; font-size: 1.5rem; }
+  .runes { display: flex; gap: clamp(4px, 1.5vw, 8px); justify-content: center; margin: 4px 0 20px; }
+  .runes span { width: min(40px, calc((100vw - 32px - 7 * 6px) / 8)); height: 48px; flex: none; display: grid; place-items: center; border: 1px solid #e7b45a66; border-radius: 6px; color: #e7b45a55; font-family: "IM Fell English", serif; font-size: clamp(1.1rem, 5vw, 1.5rem); }
   .runes span.trouvee { color: var(--bougie); border-color: var(--bougie); box-shadow: 0 0 14px #e7b45a55; }
   main {
     width: min(100%, 560px); background: var(--parchemin);
