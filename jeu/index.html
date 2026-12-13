@@ -70,7 +70,7 @@
 <div>
   <div class="runes" aria-label="Runes trouvées" id="runes"></div>
   <main id="page"></main>
-  <footer>Le Grimoire dispersé · un jeu pour les invités de l'appartement</footer>
+  <footer>Le Grimoire dispersé · un jeu pour les invités de l'appartement<br><button class="discret" id="recommencer" type="button" style="color:#f1e4c3aa">Recommencer le jeu</button></footer>
 </div>
 
 <script>
@@ -212,6 +212,14 @@ function pageFinale(p) {
   });
 }
 
+function reinitialiser() {
+  try { localStorage.removeItem(CLE); } catch {}
+  location.href = location.pathname;
+}
+if (new URLSearchParams(location.search).has("reset")) reinitialiser();
+document.getElementById("recommencer").addEventListener("click", () => {
+  if (confirm("Effacer toutes les runes trouvées et recommencer le jeu ?")) reinitialiser();
+});
 const id = new URLSearchParams(location.search).get("p") || "accueil";
 const n = Math.max(0, JEU.etapes.findIndex((e) => e.id === id));
 pageEtape(JEU.etapes[n], n);
