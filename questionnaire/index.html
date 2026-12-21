@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produits locaux pour l'appartement</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root { --brume:#eef2ef; --pin:#1c3530; --pin-doux:#3f5a53; --sauge:#7fa698; --sauge-pale:#d7e3dd; --lilas-pale:#ece7f5; --or:#e2b13c; --blanc:#fbfcfb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--brume); color: var(--pin); font-family: Figtree, system-ui, sans-serif; font-size: 1.05rem; line-height: 1.55; }
+  .wrap { width: min(100% - 32px, 720px); margin: 0 auto; padding: 40px 0 64px; }
+  h1, h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.15; }
+  h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin: 0 0 12px; }
+  .intro { color: var(--pin-doux); max-width: 58ch; }
+  .barre { position: sticky; top: 0; z-index: 5; background: var(--brume); padding: 10px 0; }
+  .barre div { height: 6px; background: var(--sauge-pale); border-radius: 99px; overflow: hidden; }
+  .barre span { display: block; height: 100%; width: 0; background: var(--sauge); transition: width .3s; }
+  .barre p { margin: 6px 0 0; font-size: .85rem; color: var(--pin-doux); }
+  fieldset { border: 0; margin: 0 0 18px; padding: 24px; background: var(--blanc); border-radius: 18px; border: 1px solid var(--sauge-pale); }
+  legend { float: left; width: 100%; padding: 0; font-family: "Young Serif", Georgia, serif; font-size: 1.3rem; margin-bottom: 6px; }
+  legend + * { clear: both; }
+  .aide { color: var(--pin-doux); font-size: .95rem; margin: 0 0 14px; }
+  .q { margin: 18px 0 0; }
+  .q > .titre { font-weight: 600; display: block; margin-bottom: 8px; }
+  .choix { display: grid; gap: 8px; }
+  .choix label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--sauge-pale); border-radius: 12px; cursor: pointer; }
+  .choix label:has(input:checked) { border-color: var(--pin); background: var(--lilas-pale); }
+  .choix input { margin-top: 4px; accent-color: var(--pin); width: 18px; height: 18px; flex: none; }
+  .choix small { display: block; color: var(--pin-doux); }
+  input[type=text], input[type=email], input[type=date], textarea { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--sauge); background: #fff; color: var(--pin); }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, .choix label:focus-within { outline: 3px solid var(--or); outline-offset: 2px; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  button { font: inherit; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 2px solid var(--pin); cursor: pointer; }
+  .plein { background: var(--pin); color: var(--brume); }
+  .ligne { background: transparent; color: var(--pin); }
+  .merci { display: none; background: var(--pin); color: var(--brume); padding: 24px; border-radius: 18px; margin-top: 18px; }
+  .merci.visible { display: block; }
+  .merci h2 { margin: 0 0 8px; }
+  .merci button { border-color: var(--brume); color: var(--brume); background: transparent; margin-top: 12px; }
+  .note { font-size: .9rem; color: var(--pin-doux); margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Les produits locaux dans ton appartement</h1>
+  <p class="intro">Quelques questions pour bien comprendre ton projet et te faire une proposition juste. Ça prend environ 5 minutes. Réponds à ce que tu sais : « je ne sais pas encore » est une très bonne réponse.</p>
+
+  <div class="barre" aria-hidden="true"><div><span id="prog"></span></div><p id="progtxt">0 question remplie</p></div>
+
+  <form id="f">
+    <fieldset>
+      <legend>Ton idée</legend>
+      <div class="q"><label class="titre" for="idee">Décris ton projet en quelques phrases, comme tu l'expliquerais à une amie.</label>
+        <textarea id="idee" name="Projet en quelques phrases"></textarea></div>
+      <div class="q"><span class="titre">Ce que tu veux surtout apporter à tes voyageurs (plusieurs choix possibles)</span>
+        <div class="choix">
+          <label><input type="checkbox" name="Objectif" value="Faire découvrir le terroir normand">Faire découvrir le terroir normand</label>
+          <label><input type="checkbox" name="Objectif" value="Un accueil plus chaleureux">Un accueil plus chaleureux et mémorable</label>
+          <label><input type="checkbox" name="Objectif" value="Soutenir les producteurs de Pont-Audemer">Soutenir les producteurs et commerçants de Pont-Audemer</label>
+          <label><input type="checkbox" name="Objectif" value="Un revenu complémentaire">Gagner un revenu complémentaire sur les ventes</label>
+          <label><input type="checkbox" name="Objectif" value="De meilleurs avis Airbnb">Obtenir de meilleurs avis Airbnb</label>
+        </div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>La forme</legend>
+      <p class="aide">Comment imagines-tu présenter les produits ? Coche tout ce qui te parle.</p>
+      <div class="choix">
+        <label><input type="checkbox" name="Format" value="Panier ou box d'accueil prêt à l'arrivée"><span>Un panier ou une box d'accueil<small>Déjà prêt dans l'appartement à l'arrivée</small></span></label>
+        <label><input type="checkbox" name="Format" value="Catalogue en ligne via QR code"><span>Un catalogue en ligne<small>Les voyageurs scannent un QR code et voient les produits</small></span></label>
+        <label><input type="checkbox" name="Format" value="Libre-service dans l'appartement"><span>Un coin libre-service dans l'appartement<small>Étagère ou frigo, les voyageurs se servent et paient</small></span></label>
+        <label><input type="checkbox" name="Format" value="Commande avant l'arrivée"><span>Une commande avant l'arrivée<small>Les voyageurs choisissent, tout est prêt quand ils arrivent</small></span></label>
+        <label><input type="checkbox" name="Format" value="Bons plans chez les producteurs"><span>Des bons plans pour aller chez les producteurs<small>Adresses, réductions, visites de ferme</small></span></label>
+      </div>
+      <div class="q"><label class="titre" for="format-autre">Une autre idée ?</label><input type="text" id="format-autre" name="Autre idée de format"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Les produits</legend>
+      <div class="q"><span class="titre">Quels types de produits ?</span>
+        <div class="choix">
+          <label><input type="checkbox" name="Produits" value="Cidre, poiré, calvados, pommeau">Cidre, poiré, calvados, pommeau</label>
+          <label><input type="checkbox" name="Produits" value="Fromages">Fromages (camembert, pont-l'évêque, livarot…)</label>
+          <label><input type="checkbox" name="Produits" value="Beurre, crème, lait">Beurre, crème, lait</label>
+          <label><input type="checkbox" name="Produits" value="Jus de pomme, confitures, miel">Jus de pomme, confitures, miel</label>
+          <label><input type="checkbox" name="Produits" value="Biscuits, caramels, douceurs">Biscuits, caramels, douceurs</label>
+          <label><input type="checkbox" name="Produits" value="Artisanat et souvenirs">Artisanat et souvenirs</label>
+        </div></div>
+      <div class="q"><span class="titre">Combien de produits, à peu près ?</span>
+        <div class="choix">
+          <label><input type="radio" name="Nombre de produits" value="Moins de 10">Moins de 10</label>
+          <label><input type="radio" name="Nombre de produits" value="10 à 30">10 à 30</label>
+          <label><input type="radio" name="Nombre de produits" value="Plus de 30">Plus de 30</label>
+          <label><input type="radio" name="Nombre de produits" value="Je ne sais pas encore">Je ne sais pas encore</label>
+        </div></div>
+      <div class="q"><span class="titre">As-tu déjà des producteurs partenaires ?</span>
+        <div class="choix">
+          <label><input type="radio" name="Producteurs trouvés" value="Oui">Oui</label>
+          <label><input type="radio" name="Producteurs trouvés" value="Quelques-uns">Quelques-uns</label>
+          <label><input type="radio" name="Producteurs trouvés" value="Pas encore">Pas encore</label>
+        </div></div>
+      <div class="q"><label class="titre" for="noms">Si oui, lesquels ?</label><textarea id="noms" name="Noms des producteurs"></textarea></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>La vente et le paiement</legend>
+      <div class="q"><span class="titre">Les voyageurs achètent comment ?</span>
+        <div class="choix">
+          <label><input type="radio" name="Paiement" value="Pas de vente, juste présenter"><span>Pas de vente<small>Je présente les produits et j'envoie vers les producteurs</small></span></label>
+          <label><input type="radio" name="Paiement" value="Inclus dans le prix de la location"><span>Inclus dans le prix de la location<small>Le panier est offert</small></span></label>
+          <label><input type="radio" name="Paiement" value="Paiement en ligne avant l'arrivée"><span>Paiement en ligne avant l'arrivée</span></label>
+          <label><input type="radio" name="Paiement" value="Paiement sur place"><span>Paiement sur place<small>Carte, Lydia, espèces dans une boîte…</small></span></label>
+          <label><input type="radio" name="Paiement" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
+        </div></div>
+      <div class="q"><label class="titre" for="qui">Qui prépare les paniers ou remplit le stock ?</label><input type="text" id="qui" name="Qui prépare le stock" placeholder="Toi, Bruno, les producteurs, la personne du ménage…"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Avec ce qui existe déjà</legend>
+      <p class="aide">On a déjà préparé les messages automatiques Airbnb et le jeu de piste du grimoire.</p>
+      <div class="choix">
+        <label><input type="checkbox" name="Lien avec l'existant" value="Dans les messages Airbnb avant l'arrivée">Présenter les produits dans les messages Airbnb avant l'arrivée</label>
+        <label><input type="checkbox" name="Lien avec l'existant" value="Trésor du jeu = produit local">Le trésor du jeu de piste est un produit local</label>
+        <label><input type="checkbox" name="Lien avec l'existant" value="Dans un livret d'accueil">Dans un livret d'accueil (papier ou en ligne)</label>
+        <label><input type="checkbox" name="Lien avec l'existant" value="Sur le site HumanEveil">Sur ton site HumanEveil</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Les détails pratiques</legend>
+      <div class="q"><span class="titre">Langues</span>
+        <div class="choix">
+          <label><input type="radio" name="Langues" value="Français et anglais">Français et anglais</label>
+          <label><input type="radio" name="Langues" value="Français seulement">Français seulement</label>
+        </div></div>
+      <div class="q"><span class="titre">Photos et descriptions des produits</span>
+        <div class="choix">
+          <label><input type="radio" name="Photos et textes" value="Je les fournis">Je les fournis</label>
+          <label><input type="radio" name="Photos et textes" value="Les producteurs les fournissent">Les producteurs les fournissent</label>
+          <label><input type="radio" name="Photos et textes" value="À créer par Vincent">J'aimerais que tu t'en occupes</label>
+        </div></div>
+      <div class="q"><span class="titre">Ensuite, qui met à jour les produits et les prix ?</span>
+        <div class="choix">
+          <label><input type="radio" name="Mise à jour" value="Marianne ou Bruno">Bruno ou moi, nous-mêmes</label>
+          <label><input type="radio" name="Mise à jour" value="Vincent, en maintenance">Toi, avec un petit forfait d'entretien</label>
+          <label><input type="radio" name="Mise à jour" value="Je ne sais pas encore">Je ne sais pas encore</label>
+        </div></div>
+      <div class="q"><span class="titre">Pour quels logements ?</span>
+        <div class="choix">
+          <label><input type="radio" name="Logements" value="L'appartement école de sorcellerie">L'appartement « école de sorcellerie » pour commencer</label>
+          <label><input type="radio" name="Logements" value="Tous les appartements">Tous les appartements</label>
+        </div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Budget et délai</legend>
+      <div class="q"><span class="titre">Quel budget imagines-tu pour la mise en place ?</span>
+        <div class="choix">
+          <label><input type="radio" name="Budget" value="Moins de 300 €">Moins de 300 €</label>
+          <label><input type="radio" name="Budget" value="300 à 600 €">300 à 600 €</label>
+          <label><input type="radio" name="Budget" value="600 à 1 000 €">600 à 1 000 €</label>
+          <label><input type="radio" name="Budget" value="Plus de 1 000 €">Plus de 1 000 €</label>
+          <label><input type="radio" name="Budget" value="Je ne sais pas, propose-moi">Je ne sais pas, propose-moi</label>
+        </div></div>
+      <div class="q"><label class="titre" for="date">Pour quand aimerais-tu que ce soit prêt ?</label><input type="date" id="date" name="Date souhaitée"></div>
+      <div class="q"><label class="titre" for="rem">Autre chose à me dire ?</label><textarea id="rem" name="Remarques"></textarea></div>
+    </fieldset>
+
+    <div class="boutons">
+      <button class="plein" type="submit">Envoyer mes réponses à Vincent</button>
+      <button class="ligne" type="button" id="copier">Copier mes réponses</button>
+    </div>
+    <p class="note">« Envoyer » ouvre ta messagerie avec tes réponses prêtes à partir : il te reste à appuyer sur Envoyer. Tes réponses restent enregistrées sur ce téléphone si tu reviens plus tard.</p>
+  </form>
+
+  <div class="merci" id="merci" role="status">
+    <h2>Merci Marianne !</h2>
+    <p>Ta messagerie vient de s'ouvrir avec tes réponses. Si rien ne s'est ouvert, copie tes réponses et envoie-les-moi par WhatsApp.</p>
+    <button type="button" id="copier2">Copier mes réponses</button>
+  </div>
+</div>
+<script>
+const f = document.getElementById("f");
+const CLE = "questionnaire-produits-locaux";
+const DEST = "vincentlefeez@gmail.com";
+
+function reponses() {
+  const lignes = [];
+  f.querySelectorAll("fieldset").forEach((fs) => {
+    const vus = new Set(), bloc = [];
+    fs.querySelectorAll("input[name], textarea[name]").forEach((el) => {
+      const n = el.name;
+      if (vus.has(n)) return; vus.add(n);
+      let v;
+      if (el.type === "checkbox") v = [...f.querySelectorAll(`[name="${n}"]:checked`)].map((x) => x.value).join(", ");
+      else if (el.type === "radio") v = f.querySelector(`[name="${n}"]:checked`)?.value || "";
+      else v = el.value.trim();
+      bloc.push(`${n} : ${v || "—"}`);
+    });
+    lignes.push(`— ${fs.querySelector("legend").textContent.toUpperCase()} —`, ...bloc, "");
+  });
+  return lignes.join("\n");
+}
+
+function progression() {
+  const noms = [...new Set([...f.querySelectorAll("[name]")].map((e) => e.name))];
+  const remplis = noms.filter((n) => [...f.querySelectorAll(`[name="${n}"]`)].some((e) => (e.type === "checkbox" || e.type === "radio") ? e.checked : e.value.trim())).length;
+  document.getElementById("prog").style.width = `${Math.round(remplis / noms.length * 100)}%`;
+  document.getElementById("progtxt").textContent = `${remplis} question${remplis > 1 ? "s" : ""} remplie${remplis > 1 ? "s" : ""} sur ${noms.length}`;
+}
+
+function sauver() {
+  const d = [...f.querySelectorAll("[name]")].map((e) => (e.type === "checkbox" || e.type === "radio") ? e.checked : e.value);
+  try { localStorage.setItem(CLE, JSON.stringify(d)); } catch {}
+}
+try {
+  const d = JSON.parse(localStorage.getItem(CLE));
+  if (Array.isArray(d)) f.querySelectorAll("[name]").forEach((e, i) => { if (e.type === "checkbox" || e.type === "radio") e.checked = !!d[i]; else e.value = d[i] ?? ""; });
+} catch {}
+
+f.addEventListener("input", () => { progression(); sauver(); });
+progression();
+
+async function copier(btn) {
+  try { await navigator.clipboard.writeText(reponses()); btn.textContent = "Réponses copiées"; }
+  catch { btn.textContent = "Copie impossible : utilise Envoyer"; }
+}
+document.getElementById("copier").addEventListener("click", (e) => copier(e.target));
+document.getElementById("copier2").addEventListener("click", (e) => copier(e.target));
+
+f.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const sujet = "Questionnaire produits locaux – réponses de Marianne";
+  window.location.href = `mailto:${DEST}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(reponses())}`;
+  document.getElementById("merci").classList.add("visible");
+  document.getElementById("merci").scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
